@@ -1,0 +1,475 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#f8f7f4">
+    <meta name="description" content="A personal introduction to Noah Thompson, a student at Brigham Young University.">
+    <title>Noah Thompson</title>
+    <style>
+        :root {
+            color-scheme: light;
+            --paper: #f8f7f4;
+            --navy: #182a3a;
+            --green: #436b61;
+            --muted: #59656d;
+            --line: #deded8;
+            --content-width: 1000px;
+        }
+
+        *,
+        *::before,
+        *::after {
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+            scroll-padding-top: 2rem;
+        }
+
+        body {
+            min-width: 320px;
+            margin: 0;
+            background: var(--paper);
+            color: var(--navy);
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+            font-size: 1rem;
+            line-height: 1.7;
+            -webkit-font-smoothing: antialiased;
+        }
+
+        a {
+            color: inherit;
+        }
+
+        a:focus-visible {
+            outline: 3px solid var(--green);
+            outline-offset: 5px;
+            border-radius: 2px;
+        }
+
+        .page-width {
+            width: min(var(--content-width), calc(100% - 3rem));
+            margin-inline: auto;
+        }
+
+        .site-header {
+            border-bottom: 1px solid var(--line);
+        }
+
+        .navigation {
+            min-height: 88px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 1.5rem;
+        }
+
+        .wordmark {
+            color: var(--navy);
+            font-size: 0.78rem;
+            font-weight: 700;
+            letter-spacing: 0.13em;
+            text-decoration: none;
+        }
+
+        .nav-link {
+            color: var(--green);
+            font-size: 0.95rem;
+            font-weight: 600;
+            text-decoration-thickness: 1px;
+            text-underline-offset: 0.25em;
+        }
+
+        main {
+            display: block;
+        }
+
+        .introduction {
+            min-height: 570px;
+            display: flex;
+            flex-direction: column;
+            align-items: flex-start;
+            justify-content: center;
+            padding-block: 7rem;
+        }
+
+        .eyebrow {
+            margin: 0 0 1.4rem;
+            color: var(--green);
+            font-size: 0.72rem;
+            font-weight: 700;
+            letter-spacing: 0.17em;
+            line-height: 1.4;
+            text-transform: uppercase;
+        }
+
+        h1,
+        h2 {
+            margin: 0;
+            font-family: Georgia, "Times New Roman", serif;
+            font-weight: 400;
+            letter-spacing: -0.045em;
+            line-height: 1.08;
+        }
+
+        h1 {
+            max-width: 800px;
+            font-size: clamp(3.75rem, 9vw, 7rem);
+        }
+
+        .intro-copy {
+            max-width: 550px;
+            margin: 1.8rem 0 2.2rem;
+            color: var(--muted);
+            font-size: clamp(1.05rem, 2vw, 1.2rem);
+            line-height: 1.75;
+        }
+
+        .button-link {
+            display: inline-flex;
+            min-height: 52px;
+            align-items: center;
+            justify-content: center;
+            padding: 0.8rem 1.25rem;
+            background: var(--navy);
+            color: var(--paper);
+            font-size: 0.92rem;
+            font-weight: 600;
+            text-decoration: none;
+            transition: background-color 160ms ease;
+        }
+
+        .button-link:hover {
+            background: var(--green);
+        }
+
+        .resume-section {
+            border-top: 1px solid var(--line);
+            padding-block: 6rem 7rem;
+        }
+
+        .resume-section h2 {
+            font-size: clamp(2.75rem, 5vw, 4.25rem);
+        }
+
+        .resume-category {
+            margin-top: 4.25rem;
+        }
+
+        .resume-category+.resume-category {
+            border-top: 1px solid var(--line);
+            margin-top: 3.75rem;
+            padding-top: 3.5rem;
+        }
+
+        .resume-category h3 {
+            margin: 0 0 2rem;
+            color: var(--green);
+            font-size: 0.78rem;
+            font-weight: 700;
+            letter-spacing: 0.14em;
+            line-height: 1.4;
+            text-transform: uppercase;
+        }
+
+        .resume-entry+.resume-entry {
+            border-top: 1px solid var(--line);
+            margin-top: 2rem;
+            padding-top: 2rem;
+        }
+
+        .resume-entry h4 {
+            margin: 0 0 0.45rem;
+            font-size: 1.12rem;
+            font-weight: 650;
+            line-height: 1.4;
+        }
+
+        .entry-meta {
+            display: flex;
+            align-items: baseline;
+            justify-content: space-between;
+            gap: 1.5rem;
+            color: var(--muted);
+            font-size: 0.95rem;
+        }
+
+        .entry-role {
+            min-width: 0;
+            overflow-wrap: anywhere;
+        }
+
+        .entry-date {
+            flex: 0 0 auto;
+            color: var(--navy);
+            font-size: 0.9rem;
+            text-align: right;
+        }
+
+        .entry-bullets {
+            margin: 1rem 0 0;
+            padding-left: 1.25rem;
+            color: var(--muted);
+        }
+
+        .entry-bullets li+li {
+            margin-top: 0.45rem;
+        }
+
+        .skills-list {
+            margin: 0;
+            padding-left: 1.25rem;
+            color: var(--muted);
+        }
+
+        .skills-list li+li {
+            margin-top: 0.75rem;
+        }
+
+        .site-footer {
+            border-top: 1px solid var(--line);
+        }
+
+        .footer-content {
+            min-height: 88px;
+            display: flex;
+            align-items: center;
+            color: var(--muted);
+            font-size: 0.88rem;
+        }
+
+        @media (max-width: 600px) {
+            .page-width {
+                width: min(var(--content-width), calc(100% - 2.5rem));
+            }
+
+            .navigation {
+                min-height: 72px;
+            }
+
+            .introduction {
+                min-height: 0;
+                padding-block: 7rem 6.5rem;
+            }
+
+            h1 {
+                font-size: clamp(2.35rem, 11vw, 4rem);
+            }
+
+            .resume-section {
+                padding-block: 4.5rem 5.5rem;
+            }
+
+            .resume-category {
+                margin-top: 3.25rem;
+            }
+
+            .resume-category+.resume-category {
+                margin-top: 3rem;
+                padding-top: 2.75rem;
+            }
+
+            .entry-meta {
+                align-items: flex-start;
+                flex-direction: column;
+                gap: 0.15rem;
+            }
+
+            .entry-date {
+                text-align: left;
+            }
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+            html {
+                scroll-behavior: auto;
+            }
+
+            *,
+            *::before,
+            *::after {
+                transition-duration: 0.01ms !important;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <header class="site-header">
+        <nav class="navigation page-width" aria-label="Main navigation">
+            <a class="wordmark" href="#home">NOAH THOMPSON</a>
+            <a class="nav-link" href="#resume">Résumé</a>
+        </nav>
+    </header>
+
+    <main id="home">
+        <section class="introduction page-width" aria-labelledby="intro-heading">
+            <p class="eyebrow">A personal introduction</p>
+            <h1 id="intro-heading">Noah Thompson</h1>
+            <p class="intro-copy">A student at Brigham Young University with interests in finance, technology, and
+                tennis.</p>
+            <a class="button-link" href="#resume">Explore my background →</a>
+        </section>
+
+        <section class="resume-section" id="resume" aria-labelledby="resume-heading">
+            <div class="page-width">
+                <p class="eyebrow">Background</p>
+                <h2 id="resume-heading">Résumé</h2>
+
+                <section class="resume-category" aria-labelledby="education-heading">
+                    <h3 id="education-heading">Education</h3>
+                    <article class="resume-entry">
+                        <h4>Brigham Young University — Marriott School of Business</h4>
+                        <div class="entry-meta">
+                            <span class="entry-role">Bachelor of Science in Finance; Minor in Art History · Provo,
+                                UT</span>
+                            <span class="entry-date">Expected April 2027</span>
+                        </div>
+                        <ul class="entry-bullets">
+                            <li>GPA: 4.00 / 4.00</li>
+                            <li>Co-President, Private Equity &amp; Venture Capital Association</li>
+                            <li>Member, Investment Banking Association</li>
+                            <li>Two-time finalist, Bain Case Competition</li>
+                            <li>Finalist, Marriott School of Business Annual Stock Pitch</li>
+                        </ul>
+                    </article>
+                </section>
+
+                <section class="resume-category" aria-labelledby="experience-heading">
+                    <h3 id="experience-heading">Experience</h3>
+                    <article class="resume-entry">
+                        <h4>Lazard — Technology Investment Banking</h4>
+                        <div class="entry-meta">
+                            <span class="entry-role">Summer Intern · San Francisco, CA</span>
+                            <span class="entry-date">June–July 2026</span>
+                        </div>
+                        <ul class="entry-bullets">
+                            <li>Prepared a quarterly financial update for a procurement software sell-side process and
+                                managed virtual data room contents and permissions.</li>
+                            <li>Created a 60-page acquisition-target presentation and tailored data analyses for a
+                                consumer-facing SaaS business.</li>
+                        </ul>
+                    </article>
+
+                    <article class="resume-entry">
+                        <h4>The Cynosure Group</h4>
+                        <div class="entry-meta">
+                            <span class="entry-role">Private Equity Intern · Salt Lake City, UT</span>
+                            <span class="entry-date">January–April 2026</span>
+                        </div>
+                        <ul class="entry-bullets">
+                            <li>Developed an investment thesis on nondestructive testing and presented findings to the
+                                investment committee.</li>
+                            <li>Built a three-statement model for an audiology acquisition, including an equity schedule
+                                and M&amp;A scenario toggle.</li>
+                            <li>Supported transaction execution with pre-LOI materials and modeling of earnout and
+                                catch-up provisions.</li>
+                        </ul>
+                    </article>
+
+                    <article class="resume-entry">
+                        <h4>Silver Fund</h4>
+                        <div class="entry-meta">
+                            <span class="entry-role">Equity Research Analyst · Provo, UT</span>
+                            <span class="entry-date">September 2025–April 2026</span>
+                        </div>
+                        <ul class="entry-bullets">
+                            <li>Researched and secured capital for a long IMAX, short Cinemark investment.</li>
+                            <li>Evaluated four investment presentations weekly as part of an equally weighted investment
+                                committee.</li>
+                        </ul>
+                    </article>
+
+                    <article class="resume-entry">
+                        <h4>Ensign Peak Advisors</h4>
+                        <div class="entry-meta">
+                            <span class="entry-role">Equity Research Summer Intern · Salt Lake City, UT</span>
+                            <span class="entry-date">June–August 2025</span>
+                        </div>
+                        <ul class="entry-bullets">
+                            <li>Initiated coverage of AppLovin and The Trade Desk using three-statement financial models
+                                and investment presentations.</li>
+                            <li>Presented research to approximately 15 portfolio managers and sector analysts across two
+                                45-minute sessions.</li>
+                            <li>Led calls with Wall Street analysts and AppLovin’s head of investor relations.</li>
+                        </ul>
+                    </article>
+
+                    <article class="resume-entry">
+                        <h4>Crewe Capital</h4>
+                        <div class="entry-meta">
+                            <span class="entry-role">Investment Banking Analyst · Salt Lake City, UT</span>
+                            <span class="entry-date">January–April 2025</span>
+                        </div>
+                        <ul class="entry-bullets">
+                            <li>Analyzed client sales data to develop investment highlights for a pest control sell-side
+                                transaction.</li>
+                            <li>Produced a confidential information memorandum for a commercial construction company
+                                with $160 million in revenue.</li>
+                        </ul>
+                    </article>
+
+                    <article class="resume-entry">
+                        <h4>Utah Innovation Fund</h4>
+                        <div class="entry-meta">
+                            <span class="entry-role">Analyst, Associate · Provo, UT</span>
+                            <span class="entry-date">January–August 2024</span>
+                        </div>
+                        <ul class="entry-bullets">
+                            <li>Advanced three companies through due diligence and investment committee review, leading
+                                to $750,000 deployed.</li>
+                            <li>Evaluated a male infertility treatment company’s business model, revenue streams, and
+                                market opportunity.</li>
+                        </ul>
+                    </article>
+                </section>
+
+                <section class="resume-category" aria-labelledby="leadership-heading">
+                    <h3 id="leadership-heading">Leadership &amp; Service</h3>
+                    <article class="resume-entry">
+                        <h4>Y-Serve</h4>
+                        <div class="entry-meta">
+                            <span class="entry-role">ScenicView Program Director · Provo, UT</span>
+                            <span class="entry-date">September 2023–April 2025</span>
+                        </div>
+                        <ul class="entry-bullets">
+                            <li>Organized and attended activities for young adults with autism at ScenicView Academy.
+                            </li>
+                        </ul>
+                    </article>
+
+                    <article class="resume-entry">
+                        <h4>The Church of Jesus Christ of Latter-day Saints</h4>
+                        <div class="entry-meta">
+                            <span class="entry-role">Volunteer Representative · San José, Costa Rica</span>
+                            <span class="entry-date">July 2021–June 2023</span>
+                        </div>
+                        <ul class="entry-bullets">
+                            <li>Conducted volunteer training meetings and analyzed weekly reports for organizational
+                                leaders.</li>
+                            <li>Taught English to a small group for over five months.</li>
+                        </ul>
+                    </article>
+                </section>
+
+                <section class="resume-category" aria-labelledby="skills-heading">
+                    <h3 id="skills-heading">Skills &amp; Interests</h3>
+                    <ul class="skills-list">
+
+                        <li>Spanish proficiency; five years living overseas in Spain and England.</li>
+                        <li>Tennis, backyard ice hockey, and designing and hand-carving longboard decks.</li>
+                    </ul>
+                </section>
+            </div>
+        </section>
+    </main>
+
+    <footer class="site-footer">
+        <div class="footer-content page-width">Noah Thompson</div>
+    </footer>
+</body>
+
+</html>

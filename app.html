@@ -1,0 +1,1122 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#f8f7f4">
+    <meta name="description" content="ServeLab — practice your tennis serve timing.">
+    <title>ServeLab | Noah Thompson</title>
+    <style>
+        :root {
+            color-scheme: light;
+            --paper: #f8f7f4;
+            --navy: #182a3a;
+            --green: #436b61;
+            --muted: #59656d;
+            --line: #deded8;
+            --court: #658c7e;
+            --court-dark: #4c7064;
+            --court-line: #f6f5ee;
+            --clay: #d7bd98;
+            --gold: #f0c967;
+            --content-width: 1080px;
+        }
+
+        *,
+        *::before,
+        *::after {
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            min-width: 320px;
+            margin: 0;
+            background: var(--paper);
+            color: var(--navy);
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+            font-size: 1rem;
+            line-height: 1.6;
+            -webkit-font-smoothing: antialiased;
+        }
+
+        button,
+        a {
+            font: inherit;
+        }
+
+        a {
+            color: var(--green);
+            text-underline-offset: 0.22em;
+        }
+
+        a:focus-visible,
+        button:focus-visible,
+        canvas:focus-visible {
+            outline: 3px solid var(--green);
+            outline-offset: 4px;
+        }
+
+        .page-shell {
+            width: min(var(--content-width), calc(100% - 2.5rem));
+            margin-inline: auto;
+        }
+
+        .site-header {
+            border-bottom: 1px solid var(--line);
+        }
+
+        .top-nav {
+            min-height: 76px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 1rem;
+        }
+
+        .brand {
+            color: var(--navy);
+            font-size: 0.78rem;
+            font-weight: 750;
+            letter-spacing: 0.14em;
+            text-decoration: none;
+            text-transform: uppercase;
+        }
+
+        .back-links {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.5rem 1.35rem;
+            font-size: 0.9rem;
+        }
+
+        .intro {
+            padding-block: clamp(2.6rem, 6vw, 4rem) 2rem;
+        }
+
+        .eyebrow {
+            margin: 0 0 0.5rem;
+            color: var(--green);
+            font-size: 0.7rem;
+            font-weight: 750;
+            letter-spacing: 0.16em;
+            text-transform: uppercase;
+        }
+
+        h1,
+        h2 {
+            margin: 0;
+            font-family: Georgia, "Times New Roman", serif;
+            font-weight: 400;
+            letter-spacing: -0.045em;
+            line-height: 1.1;
+        }
+
+        h1 {
+            font-size: clamp(2.7rem, 7vw, 4.7rem);
+        }
+
+        h2 {
+            font-size: clamp(1.7rem, 3.2vw, 2.2rem);
+        }
+
+        .intro-copy {
+            max-width: 650px;
+            margin: 0.8rem 0 0;
+            color: var(--muted);
+            font-size: 1rem;
+        }
+
+        .game-layout {
+            display: grid;
+            grid-template-columns: minmax(0, 1fr) 250px;
+            align-items: start;
+            gap: 1.5rem;
+            padding-bottom: 3rem;
+        }
+
+        .court-panel {
+            min-width: 0;
+            overflow: hidden;
+            border: 1px solid var(--line);
+            background: #e9e9e2;
+        }
+
+        .court-canvas {
+            display: block;
+            width: 100%;
+            aspect-ratio: 1000 / 620;
+            cursor: pointer;
+            touch-action: manipulation;
+        }
+
+        .court-canvas:focus-visible {
+            outline-offset: -5px;
+        }
+
+        .court-caption {
+            display: flex;
+            justify-content: space-between;
+            gap: 1rem;
+            padding: 0.6rem 0.9rem;
+            border-top: 1px solid var(--line);
+            color: var(--muted);
+            font-size: 0.78rem;
+        }
+
+        .game-sidebar {
+            display: grid;
+            gap: 1rem;
+        }
+
+        .score-panel,
+        .feedback-panel,
+        .controls-panel {
+            padding: 1.15rem;
+            border: 1px solid var(--line);
+            background: rgba(255, 255, 255, 0.28);
+        }
+
+        .panel-label {
+            margin: 0 0 0.8rem;
+            color: var(--green);
+            font-size: 0.68rem;
+            font-weight: 750;
+            letter-spacing: 0.13em;
+            text-transform: uppercase;
+        }
+
+        .score-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 0.85rem 0.6rem;
+        }
+
+        .score-stat {
+            min-width: 0;
+        }
+
+        .score-stat strong {
+            display: block;
+            font-size: 1.45rem;
+            font-variant-numeric: tabular-nums;
+            line-height: 1.2;
+        }
+
+        .score-stat span {
+            color: var(--muted);
+            font-size: 0.75rem;
+        }
+
+        .feedback-text {
+            min-height: 3.2em;
+            margin: 0;
+            color: var(--navy);
+            font-size: 0.96rem;
+            font-weight: 650;
+        }
+
+        .feedback-detail {
+            margin: 0.25rem 0 0;
+            color: var(--muted);
+            font-size: 0.8rem;
+        }
+
+        .serve-button,
+        .again-button {
+            width: 100%;
+            min-height: 54px;
+            border: 0;
+            border-radius: 2px;
+            background: var(--navy);
+            color: var(--paper);
+            cursor: pointer;
+            font-size: 1rem;
+            font-weight: 700;
+            touch-action: manipulation;
+            transition: background-color 140ms ease;
+        }
+
+        .serve-button:hover,
+        .again-button:hover {
+            background: var(--green);
+        }
+
+        .serve-button:disabled {
+            background: #7a8588;
+            cursor: not-allowed;
+        }
+
+        .instructions {
+            margin: 0.8rem 0 0;
+            color: var(--muted);
+            font-size: 0.82rem;
+            line-height: 1.5;
+        }
+
+        .keyboard-hint {
+            display: inline-block;
+            margin-top: 0.45rem;
+            padding: 0.1rem 0.4rem;
+            border: 1px solid var(--line);
+            color: var(--muted);
+            font-size: 0.72rem;
+        }
+
+        .session-overlay[hidden] {
+            display: none;
+        }
+
+        .session-overlay {
+            position: fixed;
+            z-index: 5;
+            inset: 0;
+            display: grid;
+            place-items: center;
+            padding: 1.25rem;
+            background: rgba(24, 42, 58, 0.48);
+        }
+
+        .results-dialog {
+            width: min(440px, 100%);
+            padding: clamp(1.5rem, 5vw, 2.25rem);
+            border: 1px solid var(--line);
+            background: var(--paper);
+        }
+
+        .results-dialog h2 {
+            margin-bottom: 0.6rem;
+        }
+
+        .results-intro {
+            margin: 0 0 1.25rem;
+            color: var(--muted);
+        }
+
+        .results-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 0.85rem;
+            margin-bottom: 1.5rem;
+        }
+
+        .result-value {
+            padding-top: 0.65rem;
+            border-top: 1px solid var(--line);
+        }
+
+        .result-value strong {
+            display: block;
+            font-size: 1.45rem;
+            font-variant-numeric: tabular-nums;
+        }
+
+        .result-value span {
+            color: var(--muted);
+            font-size: 0.78rem;
+        }
+
+        .site-footer {
+            border-top: 1px solid var(--line);
+        }
+
+        .footer-content {
+            min-height: 70px;
+            display: flex;
+            align-items: center;
+            color: var(--muted);
+            font-size: 0.82rem;
+        }
+
+        @media (max-width: 760px) {
+            .game-layout {
+                grid-template-columns: minmax(0, 1fr);
+            }
+
+            .game-sidebar {
+                grid-template-columns: repeat(2, minmax(0, 1fr));
+            }
+
+            .controls-panel {
+                grid-column: 1 / -1;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .page-shell {
+                width: calc(100% - 1.25rem);
+            }
+
+            .top-nav {
+                min-height: 68px;
+                align-items: flex-start;
+                flex-direction: column;
+                justify-content: center;
+                gap: 0.1rem;
+            }
+
+            .back-links {
+                gap: 0.25rem 1rem;
+                font-size: 0.82rem;
+            }
+
+            .game-sidebar {
+                grid-template-columns: minmax(0, 1fr);
+            }
+
+            .controls-panel {
+                grid-column: auto;
+            }
+
+            .court-caption {
+                font-size: 0.7rem;
+            }
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+            html {
+                scroll-behavior: auto;
+            }
+
+            *,
+            *::before,
+            *::after {
+                transition-duration: 0.01ms !important;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <header class="site-header">
+        <nav class="top-nav page-shell" aria-label="Site navigation">
+            <a class="brand" href="scratch.html">ServeLab</a>
+            <div class="back-links">
+                <a href="scratch.html">Tennis page</a>
+                <a href="index.html">Professional site</a>
+            </div>
+        </nav>
+    </header>
+
+    <main class="page-shell">
+        <section class="intro" aria-labelledby="game-title">
+            <p class="eyebrow">A tennis timing game</p>
+            <h1 id="game-title">ServeLab</h1>
+            <p class="intro-copy">Click to toss. Click again at the peak to serve. Find your rhythm across a ten-serve
+                session.</p>
+        </section>
+
+        <section class="game-layout" aria-label="ServeLab game">
+            <div class="court-panel">
+                <canvas class="court-canvas" id="court" width="1000" height="620" tabindex="0" role="button"
+                    aria-label="Tennis court. Click to toss or swing." aria-describedby="instructions"></canvas>
+                <div class="court-caption">
+                    <span>Serve from the baseline</span>
+                    <span>Near court · opponent at far end</span>
+                </div>
+            </div>
+
+            <aside class="game-sidebar" aria-label="Game information and controls">
+                <section class="score-panel" aria-labelledby="score-heading">
+                    <h2 class="panel-label" id="score-heading">Session</h2>
+                    <div class="score-grid">
+                        <div class="score-stat"><strong id="serve-count">1 / 10</strong><span>Serve</span></div>
+                        <div class="score-stat"><strong id="score">0</strong><span>Points</span></div>
+                        <div class="score-stat"><strong id="streak">0</strong><span>Hit streak</span></div>
+                        <div class="score-stat"><strong id="best-score">—</strong><span>Best session</span></div>
+                    </div>
+                </section>
+
+                <section class="feedback-panel" aria-labelledby="feedback-heading">
+                    <h2 class="panel-label" id="feedback-heading">Last serve</h2>
+                    <p class="feedback-text" id="feedback" aria-live="polite">Ready when you are.</p>
+                    <p class="feedback-detail" id="feedback-detail">Take your time and watch the ball.</p>
+                </section>
+
+                <section class="controls-panel" aria-label="Serve controls">
+                    <button class="serve-button" id="serve-button" type="button">Toss</button>
+                    <p class="instructions" id="instructions">Click to toss. Click again at the peak to serve.</p>
+                    <span class="keyboard-hint">Space to play</span>
+                </section>
+            </aside>
+        </section>
+    </main>
+
+    <footer class="site-footer">
+        <div class="page-shell footer-content">ServeLab · Noah Thompson</div>
+    </footer>
+
+    <div class="session-overlay" id="session-overlay" hidden>
+        <section class="results-dialog" role="dialog" aria-modal="true" aria-labelledby="results-title">
+            <p class="eyebrow">Session complete</p>
+            <h2 id="results-title">Well played.</h2>
+            <p class="results-intro">A little more rhythm with every serve.</p>
+            <div class="results-grid">
+                <div class="result-value"><strong id="result-success">0 / 10</strong><span>Successful serves</span>
+                </div>
+                <div class="result-value"><strong id="result-perfect">0</strong><span>Perfect serves</span></div>
+                <div class="result-value"><strong id="result-score">0</strong><span>Total points</span></div>
+                <div class="result-value"><strong id="result-best">0</strong><span>Best session</span></div>
+            </div>
+            <button class="again-button" id="play-again" type="button">Play Again</button>
+        </section>
+    </div>
+
+    <script>
+        (() => {
+            "use strict";
+
+            const canvas = document.getElementById("court");
+            const ctx = canvas.getContext("2d");
+            const tossButton = document.getElementById("serve-button");
+            const feedbackNode = document.getElementById("feedback");
+            const detailNode = document.getElementById("feedback-detail");
+            const overlay = document.getElementById("session-overlay");
+            const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
+            const STORAGE_KEY = "servelab-best-session-v1";
+            const TOTAL_SERVES = 10;
+            const PERFECT_WINDOW = 0.08;
+            const GOOD_WINDOW = 0.18;
+            const TOSS_DURATION = 1.5;
+            const LOGICAL_WIDTH = 1000;
+            const LOGICAL_HEIGHT = 620;
+
+            const ui = {
+                count: document.getElementById("serve-count"),
+                score: document.getElementById("score"),
+                streak: document.getElementById("streak"),
+                best: document.getElementById("best-score"),
+                success: document.getElementById("result-success"),
+                perfect: document.getElementById("result-perfect"),
+                resultScore: document.getElementById("result-score"),
+                resultBest: document.getElementById("result-best"),
+                playAgain: document.getElementById("play-again")
+            };
+
+            const game = {
+                state: "ready",
+                attempts: 0,
+                score: 0,
+                successful: 0,
+                perfect: 0,
+                streak: 0,
+                best: readBestScore(),
+                side: 0,
+                phaseStarted: 0,
+                lastTime: 0,
+                swingAt: 0,
+                result: null,
+                flightKind: "",
+                flightStarted: 0,
+                swingStarted: 0,
+                completed: false,
+                serveX: 0,
+                ballX: 0,
+                ballY: 0,
+                ballVisible: false,
+                bounce: null,
+                opponentStartX: 0,
+                hiddenAt: null
+            };
+
+            function readBestScore() {
+                try {
+                    const stored = window.localStorage.getItem(STORAGE_KEY);
+                    return stored === null ? 0 : Math.max(0, Number(stored) || 0);
+                } catch (_error) {
+                    return 0;
+                }
+            }
+
+            function saveBestScore() {
+                try {
+                    window.localStorage.setItem(STORAGE_KEY, String(game.best));
+                } catch (_error) {
+                    // Storage may be disabled; the current session remains playable.
+                }
+            }
+
+            function updateUI() {
+                const activeServe = ["ready", "result"].includes(game.state) ? game.attempts + 1 : Math.max(1, game.attempts);
+                ui.count.textContent = `${Math.min(activeServe, TOTAL_SERVES)} / ${TOTAL_SERVES}`;
+                ui.score.textContent = String(game.score);
+                ui.streak.textContent = String(game.streak);
+                ui.best.textContent = game.best ? String(game.best) : "—";
+                tossButton.textContent = game.state === "tossing" ? "Swing" : "Toss";
+                tossButton.disabled = !["ready", "tossing", "result"].includes(game.state);
+                canvas.setAttribute("aria-label", game.state === "tossing"
+                    ? "Tennis court. Click or press Space to swing."
+                    : "Tennis court. Click or press Space to toss or continue.");
+            }
+
+            function setFeedback(message, detail = "") {
+                feedbackNode.textContent = message;
+                detailNode.textContent = detail;
+            }
+
+            function resetAttempt(now) {
+                game.state = "ready";
+                game.phaseStarted = now;
+                game.result = null;
+                game.flightKind = "";
+                game.ballVisible = false;
+                game.bounce = null;
+                game.swingAt = 0;
+                game.swingStarted = 0;
+                game.serveX = game.side === 0 ? 420 : 580;
+                game.ballX = game.serveX;
+                game.ballY = 0;
+                game.opponentStartX = 500;
+                setFeedback(`Serve ${game.attempts + 1} of ${TOTAL_SERVES}`, "Click Toss when you’re ready.");
+                updateUI();
+            }
+
+            function toss(now) {
+                if (game.state !== "ready") return;
+                game.state = "tossing";
+                game.phaseStarted = now;
+                game.ballVisible = true;
+                game.swingAt = TOSS_DURATION / 2;
+                setFeedback("Ball in the air", "Watch its rise and swing near the marked contact point.");
+                updateUI();
+            }
+
+            function swing(now) {
+                if (game.state !== "tossing") return;
+                const elapsed = Math.max(0, Math.min(TOSS_DURATION, (now - game.phaseStarted) / 1000));
+                const difference = Math.abs(elapsed - game.swingAt);
+                game.state = "swinging";
+                game.swingStarted = now;
+                game.swingAt = elapsed;
+                game.attempts += 1;
+                game.ballVisible = true;
+                game.result = gradeTiming(difference);
+
+                if (game.result.grade === "Perfect") {
+                    game.score += 100;
+                    game.successful += 1;
+                    game.perfect += 1;
+                    game.streak += 1;
+                    setFeedback("Perfect serve · +100", "Right on the contact point.");
+                } else if (game.result.grade === "Good") {
+                    game.score += 60;
+                    game.successful += 1;
+                    game.streak += 1;
+                    setFeedback("Good serve · +60", "A solid connection. Keep that rhythm.");
+                } else {
+                    game.streak = 0;
+                    const label = elapsed < TOSS_DURATION / 2 ? "Too early" : "Too late";
+                    game.result.label = label;
+                    setFeedback(`${label} · 0 points`, "The racket swings through; reset and try another serve.");
+                }
+
+                updateUI();
+            }
+
+            function gradeTiming(difference) {
+                if (difference <= PERFECT_WINDOW) return { grade: "Perfect", points: 100, label: "Perfect" };
+                if (difference <= GOOD_WINDOW) return { grade: "Good", points: 60, label: "Good" };
+                return { grade: "Miss", points: 0, label: "Miss" };
+            }
+
+            function handleAction() {
+                if (document.hidden || game.completed) return;
+                const now = performance.now();
+                if (game.state === "ready") toss(now);
+                else if (game.state === "tossing") swing(now);
+                else if (game.state === "result") {
+                    game.side = 1 - game.side;
+                    resetAttempt(now);
+                }
+            }
+
+            function finishAttempt(now) {
+                if (game.state !== "swinging") return;
+                if (game.result && game.result.grade !== "Miss") {
+                    game.state = "ballFlight";
+                    game.flightKind = "serve";
+                    game.flightStarted = now;
+                    game.bounce = { x: targetBoxCenterX(), y: 0, done: false };
+                } else {
+                    game.state = "ballFlight";
+                    game.flightKind = "miss";
+                    game.flightStarted = now;
+                }
+            }
+
+            function targetBoxCenterX() {
+                // Right-side server targets the opponent's left service box, and vice versa.
+                return game.side === 0 ? 575 : 425;
+            }
+
+            function completeFlight(now) {
+                if (game.state !== "ballFlight") return;
+                if (game.flightKind === "serve") {
+                    game.state = "return";
+                    game.flightStarted = now;
+                    game.ballVisible = true;
+                } else {
+                    showAttemptResult(now);
+                }
+            }
+
+            function completeReturn(now) {
+                showAttemptResult(now);
+            }
+
+            function showAttemptResult(now) {
+                game.state = "result";
+                game.phaseStarted = now;
+                game.ballVisible = false;
+                game.side = 1 - game.side;
+                updateUI();
+                if (game.attempts >= TOTAL_SERVES) completeSession();
+            }
+
+            function completeSession() {
+                if (game.completed) return;
+                game.completed = true;
+                game.state = "complete";
+                game.best = Math.max(game.best, game.score);
+                saveBestScore();
+                ui.success.textContent = `${game.successful} / ${TOTAL_SERVES}`;
+                ui.perfect.textContent = String(game.perfect);
+                ui.resultScore.textContent = String(game.score);
+                ui.resultBest.textContent = String(game.best);
+                ui.best.textContent = game.best ? String(game.best) : "—";
+                overlay.hidden = false;
+                ui.playAgain.focus();
+                setFeedback("Session complete", "Review your results and play another round when ready.");
+                updateUI();
+            }
+
+            function restartSession() {
+                overlay.hidden = true;
+                game.attempts = 0;
+                game.score = 0;
+                game.successful = 0;
+                game.perfect = 0;
+                game.streak = 0;
+                game.side = 0;
+                game.completed = false;
+                resetAttempt(performance.now());
+                setFeedback("Ready when you are.", "Click Toss when you’re ready.");
+                updateUI();
+                canvas.focus({ preventScroll: true });
+            }
+
+            function resizeCanvas() {
+                const rect = canvas.getBoundingClientRect();
+                if (!rect.width || !rect.height) return;
+                const dpr = Math.min(window.devicePixelRatio || 1, 2.5);
+                const width = Math.round(rect.width * dpr);
+                const height = Math.round(rect.height * dpr);
+                if (canvas.width !== width || canvas.height !== height) {
+                    canvas.width = width;
+                    canvas.height = height;
+                }
+                ctx.setTransform(canvas.width / LOGICAL_WIDTH, 0, 0, canvas.height / LOGICAL_HEIGHT, 0, 0);
+                draw(performance.now());
+            }
+
+            function line(x1, y1, x2, y2, color, width, cap = "round") {
+                ctx.beginPath();
+                ctx.moveTo(x1, y1);
+                ctx.lineTo(x2, y2);
+                ctx.strokeStyle = color;
+                ctx.lineWidth = width;
+                ctx.lineCap = cap;
+                ctx.stroke();
+            }
+
+            function courtPoint(x, y) {
+                const topLeft = { x: 200, y: 105 };
+                const topRight = { x: 800, y: 105 };
+                const bottomLeft = { x: 55, y: 585 };
+                const bottomRight = { x: 945, y: 585 };
+                return {
+                    x: (topLeft.x * (1 - y) + bottomLeft.x * y) * (1 - x) + (topRight.x * (1 - y) + bottomRight.x * y) * x,
+                    y: 105 + y * 480
+                };
+            }
+
+            function drawCourt() {
+                ctx.clearRect(0, 0, LOGICAL_WIDTH, LOGICAL_HEIGHT);
+                ctx.fillStyle = "#e5e3d8";
+                ctx.fillRect(0, 0, LOGICAL_WIDTH, LOGICAL_HEIGHT);
+
+                ctx.beginPath();
+                ctx.moveTo(200, 105);
+                ctx.lineTo(800, 105);
+                ctx.lineTo(945, 585);
+                ctx.lineTo(55, 585);
+                ctx.closePath();
+                ctx.fillStyle = "#658c7e";
+                ctx.fill();
+
+                // Court service lines and boundaries use perspective coordinates.
+                ctx.strokeStyle = "#f6f5ee";
+                ctx.lineWidth = 3;
+                ctx.lineJoin = "round";
+                ctx.beginPath();
+                ctx.moveTo(200, 105); ctx.lineTo(800, 105); ctx.lineTo(945, 585); ctx.lineTo(55, 585); ctx.closePath();
+                ctx.moveTo(170, 205); ctx.lineTo(830, 205);
+                ctx.moveTo(119, 375); ctx.lineTo(881, 375);
+                ctx.moveTo(260, 205); ctx.lineTo(365, 375);
+                ctx.moveTo(740, 205); ctx.lineTo(635, 375);
+                ctx.moveTo(500, 205); ctx.lineTo(500, 375);
+                ctx.moveTo(135, 320); ctx.lineTo(865, 320);
+                ctx.moveTo(118, 375); ctx.lineTo(118, 390);
+                ctx.moveTo(882, 375); ctx.lineTo(882, 390);
+                ctx.stroke();
+
+                // Net: tape line and fine mesh sit at mid-court.
+                const netY = 290;
+                line(145, netY, 855, netY, "#f6f5ee", 7, "square");
+                line(145, netY + 6, 855, netY + 6, "#334f49", 2, "square");
+                ctx.save();
+                ctx.beginPath();
+                ctx.rect(145, netY + 8, 710, 24);
+                ctx.clip();
+                ctx.strokeStyle = "rgba(245, 245, 235, .62)";
+                ctx.lineWidth = 1;
+                for (let x = 150; x <= 855; x += 12) line(x, netY + 8, x, netY + 32, ctx.strokeStyle, 1, "butt");
+                for (let y = netY + 10; y <= netY + 32; y += 6) line(145, y, 855, y, ctx.strokeStyle, 1, "butt");
+                ctx.restore();
+                line(145, netY, 145, netY + 34, "#f6f5ee", 3);
+                line(855, netY, 855, netY + 34, "#f6f5ee", 3);
+
+                if (game.state === "tossing") {
+                    // This cue shares the toss ball's actual apex coordinates.
+                    ctx.beginPath();
+                    ctx.ellipse(game.side === 0 ? 408 : 592, 304, 31, 38, 0, 0, Math.PI * 2);
+                    ctx.strokeStyle = "rgba(240, 201, 103, .62)";
+                    ctx.setLineDash([5, 6]);
+                    ctx.lineWidth = 2;
+                    ctx.stroke();
+                    ctx.setLineDash([]);
+                }
+            }
+
+            function drawPerson(x, y, scale, pose, uniform, facing = 1) {
+                ctx.save();
+                ctx.translate(x, y);
+                ctx.scale(scale * facing, scale);
+                const skin = "#d8ad88";
+                const shirt = uniform;
+                const shorts = "#263b4a";
+                const limb = "#263b4a";
+                const hipX = 0;
+                const hipY = -54;
+                const shoulderX = 0;
+                const shoulderY = -106;
+                let leftElbow = { x: -18, y: -82 };
+                let leftHand = { x: -26, y: -63 };
+                let rightElbow = { x: 21, y: -84 };
+                let rightHand = { x: 30, y: -67 };
+                let racketAngle = -0.7;
+
+                if (pose === "toss") {
+                    leftElbow = { x: -8, y: -126 };
+                    leftHand = { x: -5, y: -158 };
+                    rightElbow = { x: 20, y: -91 };
+                    rightHand = { x: 34, y: -115 };
+                    racketAngle = -1.05;
+                } else if (pose === "swing") {
+                    leftElbow = { x: -25, y: -88 };
+                    leftHand = { x: -35, y: -73 };
+                    rightElbow = { x: 18, y: -133 };
+                    rightHand = { x: 18, y: -166 };
+                    racketAngle = -Math.PI / 2;
+                } else if (pose === "follow") {
+                    leftElbow = { x: -23, y: -80 };
+                    leftHand = { x: -33, y: -66 };
+                    rightElbow = { x: 48, y: -91 };
+                    rightHand = { x: 64, y: -112 };
+                    racketAngle = -0.2;
+                } else if (pose === "ready") {
+                    leftElbow = { x: -18, y: -91 };
+                    leftHand = { x: -5, y: -84 };
+                    rightElbow = { x: 22, y: -92 };
+                    rightHand = { x: 9, y: -83 };
+                    racketAngle = -0.95;
+                } else if (pose === "run") {
+                    leftElbow = { x: -38, y: -88 };
+                    leftHand = { x: -55, y: -72 };
+                    rightElbow = { x: 26, y: -112 };
+                    rightHand = { x: 49, y: -127 };
+                    racketAngle = -0.85;
+                }
+
+                // Legs and shoes.
+                const legSwing = pose === "run" ? Math.sin(performance.now() / 65) * 13 : 0;
+                line(hipX - 5, hipY, -13 + legSwing * 0.3, -20, limb, 9);
+                line(-13 + legSwing * 0.3, -20, -19 + legSwing, -5, skin, 7);
+                line(hipX + 5, hipY, 13 - legSwing * 0.3, -20, limb, 9);
+                line(13 - legSwing * 0.3, -20, 19 - legSwing, -5, skin, 7);
+                line(-23 + legSwing, -4, -10 + legSwing, -4, "#f6f5ee", 5);
+                line(12 - legSwing, -4, 25 - legSwing, -4, "#f6f5ee", 5);
+
+                // Torso, neck, and head.
+                ctx.beginPath();
+                ctx.moveTo(-14, -101);
+                ctx.quadraticCurveTo(0, -112, 14, -101);
+                ctx.lineTo(12, -62);
+                ctx.quadraticCurveTo(0, -54, -12, -62);
+                ctx.closePath();
+                ctx.fillStyle = shirt;
+                ctx.fill();
+                line(0, -106, 0, -113, skin, 7);
+                ctx.beginPath();
+                ctx.arc(0, -124, 11, 0, Math.PI * 2);
+                ctx.fillStyle = skin;
+                ctx.fill();
+                ctx.beginPath();
+                ctx.arc(0, -129, 11, Math.PI, Math.PI * 2);
+                ctx.fillStyle = pose === "opponent" ? "#382f2a" : "#4b382d";
+                ctx.fill();
+                line(hipX - 11, hipY, hipX + 11, hipY, shorts, 10);
+
+                // Articulated arms and hands.
+                line(shoulderX - 11, shoulderY, leftElbow.x, leftElbow.y, shirt, 7);
+                line(leftElbow.x, leftElbow.y, leftHand.x, leftHand.y, skin, 5);
+                line(shoulderX + 11, shoulderY, rightElbow.x, rightElbow.y, shirt, 7);
+                line(rightElbow.x, rightElbow.y, rightHand.x, rightHand.y, skin, 5);
+                ctx.beginPath();
+                ctx.arc(leftElbow.x, leftElbow.y, 3.5, 0, Math.PI * 2);
+                ctx.arc(rightElbow.x, rightElbow.y, 3.5, 0, Math.PI * 2);
+                ctx.fillStyle = skin;
+                ctx.fill();
+
+                // Racket attached to the dominant hand.
+                const racketLength = 47;
+                const racketCenter = { x: rightHand.x + Math.cos(racketAngle) * racketLength, y: rightHand.y + Math.sin(racketAngle) * racketLength };
+                line(rightHand.x, rightHand.y, racketCenter.x, racketCenter.y, "#e8e1cf", 3);
+                ctx.save();
+                ctx.translate(racketCenter.x, racketCenter.y);
+                ctx.rotate(racketAngle);
+                ctx.beginPath();
+                ctx.ellipse(0, 0, 11, 17, 0, 0, Math.PI * 2);
+                ctx.strokeStyle = "#f2eee2";
+                ctx.lineWidth = 3;
+                ctx.stroke();
+                ctx.beginPath();
+                ctx.ellipse(0, 0, 7, 12, 0, 0, Math.PI * 2);
+                ctx.strokeStyle = "rgba(246, 245, 238, .6)";
+                ctx.lineWidth = 1;
+                ctx.stroke();
+                ctx.restore();
+                ctx.restore();
+            }
+
+            function getNearPose(now) {
+                if (game.state === "tossing") return "toss";
+                if (game.state === "swinging") {
+                    const t = (now - game.swingStarted) / 1000;
+                    return t < 0.28 ? "swing" : "follow";
+                }
+                if (game.state === "ballFlight" && game.flightKind === "miss") return "follow";
+                return "ready";
+            }
+
+            function getOpponentPose(now) {
+                if (game.state === "return") {
+                    const t = (now - game.flightStarted) / 1000;
+                    return t < 0.42 ? "run" : t < 0.9 ? "swing" : "ready";
+                }
+                if (game.state === "ballFlight" && game.flightKind === "serve") return "ready";
+                return "ready";
+            }
+
+            function getTossBall(now) {
+                const elapsed = Math.max(0, Math.min(TOSS_DURATION, (now - game.phaseStarted) / 1000));
+                const progress = elapsed / TOSS_DURATION;
+                const height = 100 * 4 * progress * (1 - progress);
+                const sideOffset = game.side === 0 ? -12 : 12;
+                return { x: (game.side === 0 ? 420 : 580) + sideOffset, y: 404 - height, elapsed };
+            }
+
+            function drawBall(x, y, radius = 9, shadowScale = 1) {
+                ctx.beginPath();
+                ctx.ellipse(x + 11, y + 20, 18 * shadowScale, 5 * shadowScale, 0, 0, Math.PI * 2);
+                ctx.fillStyle = "rgba(24, 42, 58, .2)";
+                ctx.fill();
+                ctx.beginPath();
+                ctx.arc(x, y, radius, 0, Math.PI * 2);
+                ctx.fillStyle = "#d8e58e";
+                ctx.fill();
+                ctx.strokeStyle = "#f8f7df";
+                ctx.lineWidth = 2;
+                ctx.beginPath();
+                ctx.arc(x - 1, y, radius * 0.76, -1.1, 1.1);
+                ctx.stroke();
+            }
+
+            function draw(now) {
+                drawCourt();
+                const opponentStart = { x: 500, y: 135 };
+                let oppX = opponentStart.x;
+                let oppY = opponentStart.y;
+                const opponentPose = getOpponentPose(now);
+                if (game.state === "return") {
+                    const t = Math.min(1, (now - game.flightStarted) / 1000);
+                    const targetX = game.side === 0 ? 600 : 400;
+                    oppX = 500 + (targetX - 500) * Math.sin(Math.min(1, t / 0.55) * Math.PI / 2);
+                    oppY = 200 + (t < 0.5 ? 7 : 0);
+                }
+                drawPerson(oppX, oppY, 0.76, opponentPose, "#e6e2d4", game.side === 0 ? -1 : 1);
+
+                const nearBaseX = game.side === 0 ? 390 : 610;
+                const nearBaseY = 565;
+                const nearPose = getNearPose(now);
+                drawPerson(nearBaseX, nearBaseY, 1.22, nearPose, "#f2eee2", game.side === 0 ? 1 : -1);
+
+                if (game.state === "tossing") {
+                    const ball = getTossBall(now);
+                    game.ballX = ball.x;
+                    game.ballY = ball.y;
+                    game.ballVisible = true;
+                    drawBall(ball.x, ball.y, 10, 0.65);
+                } else if (game.state === "swinging") {
+                    const ball = getTossBall(game.phaseStarted + game.swingAt * 1000);
+                    const follow = Math.min(1, Math.max(0, (now - game.swingStarted) / 240));
+                    const missOffset = game.result && game.result.grade === "Miss" ? 16 : 0;
+                    if (follow < 0.75) drawBall(ball.x + follow * 8, ball.y + follow * missOffset, 10, 0.65);
+                    game.ballX = ball.x;
+                    game.ballY = ball.y;
+                } else if (game.state === "ballFlight") {
+                    drawFlight(now);
+                } else if (game.state === "return") {
+                    drawReturn(now);
+                } else if (game.ballVisible && game.state === "result") {
+                    // The final ball is intentionally hidden while waiting for the next serve.
+                }
+
+                if (["ready", "result"].includes(game.state)) {
+                    // Serve-side cue at the baseline.
+                    const markerX = game.side === 0 ? 390 : 610;
+                    ctx.beginPath();
+                    ctx.arc(markerX, 570, 5, 0, Math.PI * 2);
+                    ctx.fillStyle = "#f0c967";
+                    ctx.fill();
+                }
+
+            }
+
+            function drawFlight(now) {
+                const duration = game.flightKind === "serve" ? 0.9 : 0.65;
+                const t = Math.min(1, Math.max(0, (now - game.flightStarted) / (duration * 1000)));
+                if (game.flightKind === "serve") {
+                    const startX = game.side === 0 ? 420 : 580;
+                    const endX = targetBoxCenterX();
+                    const flightProgress = Math.min(1, t / 0.78);
+                    const x = startX + (endX - startX) * flightProgress;
+                    const y = t < 0.78
+                        ? 304 + (250 - 304) * flightProgress - Math.sin(Math.PI * flightProgress) * 78
+                        : 250 - Math.sin(Math.PI * ((t - 0.78) / 0.22)) * 34;
+                    drawBall(x, y, 9 - t * 1.5, 0.65 + t * 0.25);
+                    game.ballX = x;
+                    game.ballY = y;
+                } else {
+                    const x = (game.side === 0 ? 420 : 580) + ((game.side === 0 ? 600 : 400) - (game.side === 0 ? 420 : 580)) * t;
+                    const y = 400 - Math.sin(Math.PI * t) * 85 + t * 90;
+                    drawBall(x, y, 9, 0.8);
+                    game.ballX = x;
+                    game.ballY = y;
+                }
+                if (t >= 1) completeFlight(now);
+            }
+
+            function drawReturn(now) {
+                const elapsed = (now - game.flightStarted) / 1000;
+                const t = Math.min(1, elapsed / 1.2);
+                const opponentTarget = game.side === 0 ? 600 : 400;
+                const x = opponentTarget + (game.serveX - opponentTarget) * t;
+                const y = 224 + (430 - 224) * t - Math.sin(Math.PI * t) * 118;
+                drawBall(x, y, 8, 0.75);
+                game.ballX = x;
+                game.ballY = y;
+                if (elapsed >= 1.2) completeReturn(now);
+            }
+
+            function animationFrame(now) {
+                if (game.lastTime === 0) game.lastTime = now;
+                game.lastTime = now;
+                if (!document.hidden && !game.completed) {
+                    if (game.state === "tossing" && now - game.phaseStarted >= TOSS_DURATION * 1000) {
+                        game.attempts += 1;
+                        game.streak = 0;
+                        game.result = { grade: "Miss", points: 0, label: "Too late" };
+                        game.state = "swinging";
+                        game.swingStarted = now;
+                        game.swingAt = TOSS_DURATION;
+                        setFeedback("Too late · 0 points", "The toss passed the contact point without a swing.");
+                        updateUI();
+                    } else if (game.state === "swinging" && now - game.swingStarted >= 430) {
+                        finishAttempt(now);
+                    } else if (game.state === "ballFlight") {
+                        const duration = game.flightKind === "serve" ? 900 : 650;
+                        if (now - game.flightStarted >= duration) completeFlight(now);
+                    } else if (game.state === "return" && now - game.flightStarted >= 1200) {
+                        completeReturn(now);
+                    }
+                    draw(now);
+                }
+                requestAnimationFrame(animationFrame);
+            }
+
+            tossButton.addEventListener("click", handleAction);
+            canvas.addEventListener("click", handleAction);
+            canvas.addEventListener("keydown", (event) => {
+                if (!["Space", "Enter"].includes(event.code) || event.repeat) return;
+                event.preventDefault();
+                event.stopPropagation();
+                handleAction();
+            });
+            window.addEventListener("keydown", (event) => {
+                if (!["Space", "Enter"].includes(event.code) || event.repeat || document.hidden || game.completed) return;
+                const target = event.target;
+                if (target instanceof HTMLButtonElement || target instanceof HTMLAnchorElement) return;
+                if (event.code === "Enter" && target !== canvas) return;
+                if (!["ready", "tossing", "result"].includes(game.state)) return;
+                event.preventDefault();
+                handleAction();
+            });
+
+            document.addEventListener("visibilitychange", () => {
+                const now = performance.now();
+                if (document.hidden) {
+                    game.hiddenAt = now;
+                } else if (game.hiddenAt !== null) {
+                    const pauseDuration = now - game.hiddenAt;
+                    if (["ready", "tossing", "swinging", "ballFlight", "return", "result"].includes(game.state)) {
+                        game.phaseStarted += pauseDuration;
+                        game.swingStarted += pauseDuration;
+                        game.flightStarted += pauseDuration;
+                    }
+                    game.hiddenAt = null;
+                    game.lastTime = now;
+                    draw(now);
+                }
+            });
+
+            ui.playAgain.addEventListener("click", restartSession);
+            window.addEventListener("resize", resizeCanvas, { passive: true });
+            if ("ResizeObserver" in window) new ResizeObserver(resizeCanvas).observe(canvas);
+
+            game.best = readBestScore();
+            resetAttempt(performance.now());
+            resizeCanvas();
+            requestAnimationFrame(animationFrame);
+
+            // Timing and session helpers are available for local verification in devtools.
+            window.ServeLabTest = Object.freeze({ gradeTiming, constants: Object.freeze({ PERFECT_WINDOW, GOOD_WINDOW, TOSS_DURATION, TOTAL_SERVES }) });
+        })();
+    </script>
+</body>
+
+</html>
