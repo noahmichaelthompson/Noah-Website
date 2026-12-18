@@ -65,6 +65,15 @@
             align-items: center;
             justify-content: space-between;
             gap: 1.5rem;
+            padding-block: 1rem;
+        }
+
+        .navigation-links {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            justify-content: flex-end;
+            gap: 0.6rem 1.5rem;
         }
 
         .wordmark {
@@ -76,9 +85,15 @@
         }
 
         .nav-link {
-            color: var(--green);
+            color: var(--navy);
             font-size: 0.95rem;
             font-weight: 600;
+            text-decoration: none;
+        }
+
+        .nav-link:hover {
+            color: var(--green);
+            text-decoration: underline;
             text-decoration-thickness: 1px;
             text-underline-offset: 0.25em;
         }
@@ -248,6 +263,14 @@
 
             .navigation {
                 min-height: 72px;
+                flex-wrap: wrap;
+                justify-content: flex-start;
+                gap: 0.45rem 1.25rem;
+            }
+
+            .navigation-links {
+                justify-content: flex-start;
+                gap: 0.4rem 1.1rem;
             }
 
             .introduction {
@@ -300,8 +323,12 @@
 <body>
     <header class="site-header">
         <nav class="navigation page-width" aria-label="Main navigation">
-            <a class="wordmark" href="#home">NOAH THOMPSON</a>
-            <a class="nav-link" href="#resume">Résumé</a>
+            <a class="wordmark" href="index.html">NOAH THOMPSON</a>
+            <div class="navigation-links">
+                <a class="nav-link" href="index.html#resume">Résumé</a>
+                <a class="nav-link" href="scratch.html">Tennis</a>
+                <a class="nav-link" href="app.html">Play ServeLab</a>
+            </div>
         </nav>
     </header>
 
