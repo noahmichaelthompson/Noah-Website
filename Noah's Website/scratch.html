@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#f8f7f4">
+    <meta name="description" content="A closer look at tennis, practice, technique, and the game through data.">
+    <title>On the Court | Noah Thompson</title>
+    <link rel="stylesheet" href="css/scratch.css">
+    <!-- Load Tableau's official embedding library as an ES module. -->
+    <script type="module" src="https://public.tableau.com/javascripts/api/tableau.embedding.3.latest.min.js"></script>
+</head>
+
+<body>
+    <header class="site-header" id="top">
+        <nav class="navigation content-width" aria-label="Main navigation">
+            <!-- Local anchor link to the professional homepage. -->
+            <a class="nav-link" href="index.html">Professional site</a>
+            <div class="navigation-links">
+                <!-- In-page anchor links. -->
+                <a class="nav-link" href="#practice">Practice plan</a>
+                <a class="nav-link" href="#data">Explore the data</a>
+                <a class="nav-link" href="app.html">Play ServeLab</a>
+            </div>
+        </nav>
+    </header>
+
+    <main>
+        <section class="introduction content-width" aria-labelledby="page-title">
+            <p class="eyebrow">Beyond the classroom</p>
+            <h1 id="page-title">On the court.</h1>
+            <p class="intro-copy">Tennis brings together precise technique, thoughtful strategy, and continuous
+                improvement. Each point offers a chance to learn, adjust, and make the next decision with purpose.</p>
+        </section>
+
+        <section class="feature-section content-width" aria-labelledby="court-photo-caption">
+            <figure class="court-photo">
+                <!-- Responsive media embed: tennis photograph. -->
+                <img src="https://images.pexels.com/photos/1619860/pexels-photo-1619860.jpeg?auto=compress&amp;w=1400"
+                    alt="Two tennis players facing each other across a court during a match" loading="lazy">
+                <figcaption id="court-photo-caption">Photo by <a
+                        href="https://www.pexels.com/photo/two-person-playing-tennis-1619860/" target="_blank"
+                        rel="noopener noreferrer">Mudassir Ali / Pexels</a></figcaption>
+            </figure>
+        </section>
+
+        <section class="content-section content-width" id="practice" aria-labelledby="practice-title">
+            <!-- Styled div: section-heading groups the label, title, and related introduction. -->
+            <div class="section-heading">
+                <p class="eyebrow">A framework for improvement</p>
+                <h2 id="practice-title">Practice with purpose.</h2>
+            </div>
+            <ol class="practice-list">
+                <!-- Nested list: general practice ideas for each priority. -->
+                <li class="practice-item">
+                    <h3>Build consistency</h3>
+                    <ul>
+                        <li>Rally cross-court while aiming for a comfortable margin over the net.</li>
+                        <li>Practice alternating controlled forehands and backhands with a partner.</li>
+                    </ul>
+                </li>
+                <li class="practice-item">
+                    <h3>Improve the serve</h3>
+                    <ul>
+                        <li>Work through the toss and service motion slowly, focusing on a repeatable rhythm.</li>
+                        <li>Practice serving to different target areas from both sides of the court.</li>
+                    </ul>
+                </li>
+                <li class="practice-item">
+                    <h3>Practice point construction</h3>
+                    <ul>
+                        <li>Play cooperative patterns that move an opponent from side to side before changing direction.
+                        </li>
+                        <li>Start practice points with a serve and return, then focus on choosing a high-percentage next
+                            shot.</li>
+                    </ul>
+                </li>
+            </ol>
+        </section>
+
+        <section class="content-section content-width" aria-labelledby="video-title">
+            <!-- Styled div: section-heading groups this media section's label and title. -->
+            <div class="section-heading">
+                <p class="eyebrow">Technique</p>
+                <h2 id="video-title">Study the fundamentals.</h2>
+            </div>
+            <!-- Styled div: video-block groups the responsive video and its source link. -->
+            <div class="video-block">
+                <!-- Responsive media embed: technique video, without autoplay. -->
+                <div class="video-frame">
+                    <iframe src="https://www.youtube.com/embed/W1Ef8HFZAuU" title="Tennis technique fundamentals video"
+                        loading="lazy"
+                        allow="accelerometer; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+                        referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+                </div>
+                <p class="media-link"><a href="https://www.youtube.com/watch?v=W1Ef8HFZAuU" target="_blank"
+                        rel="noopener noreferrer">Watch on YouTube</a></p>
+            </div>
+        </section>
+
+        <section class="content-section content-width" id="data" aria-labelledby="data-title">
+            <!-- Styled div: section-heading groups the dashboard label, title, and instructions. -->
+            <div class="section-heading">
+                <p class="eyebrow">Interactive visualization</p>
+                <h2 id="data-title">Explore the game through data.</h2>
+                <p class="section-intro">Use the dashboard’s surface and tournament filters to explore how the career
+                    ladder changes across the game.</p>
+            </div>
+            <div class="tableau-block">
+                <!-- Styled div: horizontally scrollable Tableau dashboard region for narrow screens. -->
+                <div class="tableau-scroll" role="region"
+                    aria-label="Interactive tennis career dashboard; scroll horizontally to explore on narrow screens"
+                    tabindex="0">
+                    <tableau-viz
+                        src="https://public.tableau.com/views/2026_07_29_WW30_Tennis_Career_Ladder_Chart/2026_07_29_WW30_Tennis_Career_Ladder_Chart"
+                        toolbar="bottom" hide-tabs width="1000" height="827"
+                        aria-label="Donna Coles tennis career ladder interactive dashboard"></tableau-viz>
+                </div>
+                <p class="media-link">Dashboard by <a href="https://www.workout-wednesday.com/2026w30tab/"
+                        target="_blank" rel="noopener noreferrer">Donna Coles / Workout Wednesday</a></p>
+            </div>
+        </section>
+    </main>
+
+    <footer class="site-footer">
+        <!-- Styled div: footer-content aligns the name and back-to-top link. -->
+        <div class="footer-content content-width">
+            <span>Noah Thompson</span>
+            <!-- In-page anchor link back to the top. -->
+            <a class="back-to-top" href="#top">Back to top ↑</a>
+        </div>
+    </footer>
+</body>
+
+</html>

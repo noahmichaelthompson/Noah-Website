@@ -1,0 +1,303 @@
+:root {
+    color-scheme: light;
+    --paper: #f8f7f4;
+    --navy: #182a3a;
+    --green: #436b61;
+    --muted: #59656d;
+    --line: #deded8;
+    --content-width: 1000px;
+}
+
+*,
+*::before,
+*::after {
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+    scroll-padding-top: 2rem;
+}
+
+body {
+    min-width: 320px;
+    margin: 0;
+    background: var(--paper);
+    color: var(--navy);
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    font-size: 1rem;
+    line-height: 1.7;
+    -webkit-font-smoothing: antialiased;
+}
+
+a {
+    color: var(--green);
+    text-underline-offset: 0.22em;
+}
+
+a:focus-visible,
+.tableau-scroll:focus-visible {
+    outline: 3px solid var(--green);
+    outline-offset: 5px;
+    border-radius: 2px;
+}
+
+.content-width {
+    width: min(var(--content-width), calc(100% - 3rem));
+    margin-inline: auto;
+}
+
+.site-header {
+    border-bottom: 1px solid var(--line);
+}
+
+.navigation {
+    min-height: 84px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1.5rem;
+}
+
+.nav-link {
+    color: var(--navy);
+    font-size: 0.9rem;
+    font-weight: 600;
+    text-decoration: none;
+}
+
+.nav-link:hover,
+.media-link a:hover,
+.back-to-top:hover {
+    color: var(--green);
+    text-decoration: underline;
+}
+
+.navigation-links {
+    display: flex;
+    align-items: center;
+    gap: clamp(1rem, 3vw, 2rem);
+}
+
+.introduction {
+    padding-block: clamp(6rem, 13vw, 10rem) clamp(5rem, 10vw, 7.5rem);
+}
+
+.eyebrow {
+    margin: 0 0 1.25rem;
+    color: var(--green);
+    font-size: 0.72rem;
+    font-weight: 700;
+    letter-spacing: 0.17em;
+    line-height: 1.4;
+    text-transform: uppercase;
+}
+
+h1,
+h2,
+h3,
+p {
+    margin-top: 0;
+}
+
+h1,
+h2 {
+    margin-bottom: 0;
+    font-family: Georgia, "Times New Roman", serif;
+    font-weight: 400;
+    letter-spacing: -0.04em;
+    line-height: 1.12;
+}
+
+h1 {
+    font-size: clamp(3.75rem, 9vw, 6.5rem);
+}
+
+.intro-copy {
+    max-width: 610px;
+    margin: 1.8rem 0 0;
+    color: var(--muted);
+    font-size: clamp(1.05rem, 2vw, 1.2rem);
+    line-height: 1.8;
+}
+
+.feature-section {
+    padding-bottom: 6rem;
+}
+
+.court-photo {
+    margin: 0;
+}
+
+.court-photo img {
+    display: block;
+    width: 100%;
+    max-height: 560px;
+    aspect-ratio: 16 / 9;
+    object-fit: cover;
+    background: #e7e7e1;
+}
+
+.court-photo figcaption {
+    margin-top: 0.75rem;
+    color: var(--muted);
+    font-size: 0.82rem;
+}
+
+.content-section {
+    border-top: 1px solid var(--line);
+    padding-block: clamp(4.5rem, 9vw, 7rem);
+}
+
+.section-heading {
+    max-width: 720px;
+    margin-bottom: 2.75rem;
+}
+
+h2 {
+    font-size: clamp(2.6rem, 5.5vw, 4.2rem);
+}
+
+.practice-list {
+    margin: 0;
+    padding-left: 1.5rem;
+}
+
+.practice-item {
+    padding: 1.5rem 0 1.75rem 0.4rem;
+}
+
+.practice-item+.practice-item {
+    border-top: 1px solid var(--line);
+}
+
+.practice-item::marker {
+    color: var(--green);
+    font-weight: 700;
+}
+
+.practice-item h3 {
+    margin: 0 0 0.7rem;
+    color: var(--navy);
+    font-size: 1.15rem;
+    font-weight: 600;
+}
+
+.practice-item ul {
+    margin: 0;
+    padding-left: 1.25rem;
+    color: var(--muted);
+}
+
+.practice-item li+li {
+    margin-top: 0.4rem;
+}
+
+.section-intro {
+    margin: 1.25rem 0 0;
+    color: var(--muted);
+    font-size: 1.03rem;
+}
+
+.video-block,
+.tableau-block {
+    min-width: 0;
+}
+
+.video-frame {
+    position: relative;
+    width: 100%;
+    overflow: hidden;
+    aspect-ratio: 16 / 9;
+    background: #e7e7e1;
+}
+
+.video-frame iframe {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    border: 0;
+}
+
+.media-link {
+    margin: 0.9rem 0 0;
+    color: var(--muted);
+    font-size: 0.88rem;
+}
+
+.media-link a,
+.back-to-top {
+    color: var(--green);
+    font-weight: 600;
+}
+
+.tableau-scroll {
+    max-width: 100%;
+    overflow-x: auto;
+    overflow-y: hidden;
+    overscroll-behavior-inline: contain;
+    border: 1px solid var(--line);
+    background: var(--paper);
+}
+
+tableau-viz {
+    display: block;
+    width: 1000px;
+    height: 827px;
+}
+
+.site-footer {
+    border-top: 1px solid var(--line);
+}
+
+.footer-content {
+    min-height: 88px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+    color: var(--muted);
+    font-size: 0.88rem;
+}
+
+.back-to-top {
+    text-decoration: none;
+}
+
+@media (max-width: 640px) {
+    .content-width {
+        width: min(var(--content-width), calc(100% - 2.5rem));
+    }
+
+    .navigation {
+        min-height: 76px;
+        align-items: flex-start;
+        flex-direction: column;
+        justify-content: center;
+        gap: 0.35rem;
+    }
+
+    .navigation-links {
+        flex-wrap: wrap;
+        gap: 0.4rem 1.25rem;
+    }
+
+    .feature-section {
+        padding-bottom: 4.5rem;
+    }
+
+    .court-photo img {
+        aspect-ratio: 4 / 3;
+    }
+
+    .footer-content {
+        min-height: 76px;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    html {
+        scroll-behavior: auto;
+    }
+}
